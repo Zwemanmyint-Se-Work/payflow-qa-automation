@@ -1,5 +1,6 @@
 import { Given, When, Then, After } from '@cucumber/cucumber';
 import { chromium, Browser, Page } from '@playwright/test';
+import { bddTestData } from '../test-data/bdd.data';
 
 After(async () => {
     if (browser) {
@@ -20,13 +21,21 @@ Given('the customer is on the ParaBank login page', async () => {
 });
 
 When('the customer enters valid credentials', async () => {
-    await page.getByRole('textbox').nth(0).fill('john');
-    await page.locator('input[type="password"]').fill('demo');
+    await page.getByRole('textbox')
+        .nth(0)
+        .fill(bddTestData.validLogin.username);
+
+    await page.locator('input[type="password"]')
+        .fill(bddTestData.validLogin.password);
 });
 
 When('the customer enters invalid credentials', async () => {
-    await page.getByRole('textbox').nth(0).fill('invalid_user_12345');
-    await page.locator('input[type="password"]').fill('wrong_password');
+    await page.getByRole('textbox')
+        .nth(0)
+        .fill(bddTestData.invalidLogin.username);
+
+    await page.locator('input[type="password"]')
+        .fill(bddTestData.invalidLogin.password);
 });
 
 Then('the customer should see an invalid login message', async () => {

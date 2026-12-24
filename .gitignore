@@ -7,3 +7,13 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 .env
+
+# Cucumber reports
+/reports/
+
+# Environment files
+.env.*
+!.env.example
+
+# Debug logs
+npm-debug.log*
