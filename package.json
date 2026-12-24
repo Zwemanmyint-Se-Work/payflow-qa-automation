@@ -3,17 +3,29 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:bdd": "cucumber-js"
+  },
   "keywords": [],
   "author": "",
+  "test:bdd": "cucumber-js",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "semver": "7.8.6"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
     "zod": "^4.6.7"
   }
 }
