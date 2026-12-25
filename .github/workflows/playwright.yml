@@ -15,12 +15,46 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: payflow_qa
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: payflow_local_dev
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d payflow_qa"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5433
+      DB_NAME: payflow_qa
+      DB_USER: postgres
+      DB_PASSWORD: payflow_local_dev
+      API_BASE_URL: https://parabank.parasoft.com/parabank/services/bank
+
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Initialize PostgreSQL test database
+        env:
+          PGPASSWORD: payflow_local_dev
+        run: |
+          psql -h localhost -p 5433 -U postgres -d payflow_qa -f database/init.sql
 
       - name: Install dependencies
         run: npm ci
