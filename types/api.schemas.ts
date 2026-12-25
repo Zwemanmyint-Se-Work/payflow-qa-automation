@@ -19,7 +19,7 @@ export const CustomerSchema = z.object({
 export const AccountSchema = z.object({
     id: z.number(),
     customerId: z.number(),
-    type: z.enum(['CHECKING', 'SAVINGS']),
+    type: z.enum(['CHECKING', 'SAVINGS', 'LOAN']),
     balance: z.number(),
 });
 

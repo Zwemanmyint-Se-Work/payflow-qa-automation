@@ -18,7 +18,10 @@ test.describe('ParaBank Account API', () => {
         expect(response.status()).toBe(200);
 
         const accounts: Account[] = await response.json();
-
+        console.log(
+            'Account types returned by API:',
+            [...new Set(accounts.map(account => account.type))]
+        );
         expect(() => AccountListSchema.parse(accounts)).not.toThrow();
         expect(Array.isArray(accounts)).toBe(true);
         expect(accounts.length).toBeGreaterThan(0);

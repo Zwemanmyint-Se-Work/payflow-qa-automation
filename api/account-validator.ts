@@ -1,3 +1,4 @@
+
 import { Account } from '../types/api.types';
 
 export function validateAccounts(
@@ -16,7 +17,7 @@ export function validateAccounts(
             throw new Error('Account belongs to an unexpected customer');
         }
 
-        if (!['CHECKING', 'SAVINGS'].includes(account.type)) {
+        if (!['CHECKING', 'SAVINGS', 'LOAN'].includes(account.type)) {
             throw new Error('Invalid account type');
         }
 
